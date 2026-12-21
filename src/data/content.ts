@@ -24,12 +24,12 @@ export const faqs: Faq[] = [
   {
     question: 'Quais plataformas vocês dominam?',
     answer:
-      'Shopify, WooCommerce, VTEX, Nuvemshop, Magento e plataformas customizadas. Também há integrações com marketplaces como Mercado Livre, Amazon, Shopee e Magazine Luiza, conforme o conteúdo publicado no site de referência.',
+      'Shopify, WooCommerce, VTEX, Nuvemshop, Magento e plataformas customizadas. Também há integrações com marketplaces como Mercado Livre, Amazon, Shopee e Magazine Luiza.',
   },
   {
     question: 'Como funciona o suporte pós-entrega?',
     answer:
-      'O site de referência informa planos de suporte contínuo com SLA definido, horas mensais de manutenção e evolução ou suporte avulso. O atendimento pode ocorrer via WhatsApp, e-mail e sistema de tickets.',
+      'Oferecemos planos de suporte contínuo com SLA definido, horas mensais de manutenção e evolução ou suporte avulso. O atendimento acontece via WhatsApp, e-mail e sistema de tickets.',
   },
 ];
 

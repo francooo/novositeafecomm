@@ -3,8 +3,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 // Domínio canônico do site. Ajuste via variável SITE_URL no painel da Vercel/Netlify
-// caso o domínio final seja a variante com "www".
-const SITE_URL = process.env.SITE_URL ?? 'https://afecomm.com.br';
+// caso o domínio canônico mude.
+const SITE_URL = process.env.SITE_URL ?? 'https://www.afnegociosdigitais.com.br';
 
 // Páginas que não devem entrar no sitemap (devem também usar `noindex` no layout).
 const NOINDEX = ['/404'];

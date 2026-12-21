@@ -34,7 +34,7 @@ O visual segue o design system em `Design_System_AF_Negocios_Digitais.pdf` e o p
 
 Funciona tanto na Vercel (`vercel.json`) quanto na Netlify (`netlify.toml`): conecte o repositório e o build é detectado automaticamente.
 
-- Defina a variável `SITE_URL` com o domínio canônico (padrão: `https://afecomm.com.br`).
+- Defina a variável `SITE_URL` com o domínio canônico (padrão: `https://www.afnegociosdigitais.com.br`).
 - Redirecione a outra variante do domínio (www ou sem www) para a canônica com 301.
 - Adicione redirecionamentos 301 das URLs do site antigo nos arquivos de configuração.
 
