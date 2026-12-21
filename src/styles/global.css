@@ -237,7 +237,9 @@ em { color: var(--terracotta); font-weight: 500; }
 .partner-chip .icon { width: 14px; height: 14px; color: var(--terracotta); }
 .related-section { padding-top: 0; padding-bottom: 64px; }
 .related-section .section-heading { margin-bottom: 20px; }
-.related-section .service-card { min-height: 190px; max-width: 390px; }
+.related-cards { display: flex; flex-wrap: wrap; gap: 20px; }
+.related-section .service-card { min-height: 190px; max-width: 390px; flex: 1 1 300px; }
+.nuvemshop-more { margin: 32px 0 0; }
 .nuvemshop-hero { padding-top: 50px; }
 .nuvemshop-art .service-art-circle { background: #e7e8d8; }
 .service-overview { padding-top: 88px; padding-bottom: 20px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 55px; align-items: start; }

@@ -374,6 +374,94 @@ export const serviceDetails: Record<string, ServiceDetails> = {
       },
     ],
   },
+
+  'migracao-nuvemshop': {
+    keyword: 'migração para Nuvemshop',
+    overviewTitle: 'Migração para Nuvemshop',
+    overviewAccent: 'sem perder o que você construiu.',
+    overview: [
+      'Trocar de plataforma assusta por um motivo: o medo de perder produtos, clientes, vendas e as posições conquistadas no Google. Uma migração bem planejada resolve esses riscos antes da virada.',
+      'Começamos com um diagnóstico da loja atual: catálogo, cadastro de clientes, URLs que já recebem visitas, integrações e personalizações. Com isso montamos a nova loja na Nuvemshop, importamos os dados e criamos redirecionamentos 301 de cada endereço antigo para o novo, para que o Google e os clientes continuem encontrando seus produtos.',
+      'A loja antiga continua vendendo enquanto a nova é configurada e testada. A troca do domínio acontece só no final, e depois dela acompanhamos vendas, indexação e erros no Google Search Console. Como parceiro Silver da Nuvemshop, conhecemos os recursos e os aplicativos da plataforma para a loja nova já começar melhor que a antiga.',
+    ],
+    forWho: [
+      'Lojas que pagam caro ou estão limitadas na plataforma atual',
+      'Quem quer uma plataforma mais simples de operar no dia a dia',
+      'Lojas com bom tráfego orgânico que não podem perder posições',
+      'Empresas que querem aproveitar a troca para melhorar layout e integrações',
+    ],
+    faqs: [
+      {
+        question: 'Vou perder posições no Google ao migrar para a Nuvemshop?',
+        answer:
+          'O risco existe quando os endereços mudam sem cuidado. Por isso mapeamos as URLs da loja atual, criamos redirecionamentos 301 para as novas, mantemos títulos e descrições e enviamos o novo sitemap ao Google Search Console após a virada.',
+      },
+      {
+        question: 'De quais plataformas é possível migrar?',
+        answer:
+          'Das principais plataformas do mercado, como Shopify, WooCommerce, VTEX e Magento, e também de lojas customizadas. Avaliamos o que pode ser transferido em cada caso durante o diagnóstico.',
+      },
+      {
+        question: 'O que é transferido para a nova loja?',
+        answer:
+          'Produtos (com fotos, descrições, variações e preços) e o cadastro de clientes. Outros dados são avaliados no diagnóstico, de acordo com o que a plataforma atual permite exportar.',
+      },
+      {
+        question: 'Minha loja fica fora do ar durante a migração?',
+        answer:
+          'Não é necessário. A loja antiga segue vendendo enquanto a nova é montada e testada, e a troca do domínio é feita no final, em um momento combinado com você.',
+      },
+      {
+        question: 'Quanto tempo leva uma migração para Nuvemshop?',
+        answer:
+          'Depende do tamanho do catálogo, das integrações e das personalizações. O prazo é definido no diagnóstico, antes do início do projeto.',
+      },
+    ],
+  },
+
+  'integracao-marketplaces': {
+    keyword: 'integração com marketplaces',
+    overviewTitle: 'Integração com marketplaces',
+    overviewAccent: 'para vender em mais canais.',
+    overview: [
+      'Vender no Mercado Livre, na Shopee, na Amazon e na Magazine Luiza amplia o alcance da sua marca, mas multiplica o trabalho quando cada canal é controlado à parte. Estoque desatualizado vira venda de produto que não existe, e pedidos lançados à mão viram atraso e erro.',
+      'Com a integração com marketplaces, sua loja virtual, o ERP e os canais de venda passam a compartilhar o mesmo estoque e o mesmo cadastro de produtos. Os pedidos de todos os marketplaces entram automaticamente no ERP, onde são faturados e enviados como qualquer outro pedido.',
+      'Configuramos as integrações, organizamos o catálogo para cada canal e monitoramos as sincronizações. Como parceiro certificado Olist ERP Tiny, podemos usar o ERP como centro da operação, conectando loja e marketplaces em um único fluxo.',
+    ],
+    forWho: [
+      'Lojas virtuais que querem começar a vender em marketplaces',
+      'Quem já vende em marketplaces e controla estoque em planilhas',
+      'Operações que perdem vendas por falta de estoque ou atraso no envio',
+      'Empresas que querem centralizar pedidos de todos os canais no ERP',
+    ],
+    faqs: [
+      {
+        question: 'Quais marketplaces vocês integram?',
+        answer:
+          'Os principais marketplaces do Brasil, como Mercado Livre, Shopee, Amazon e Magazine Luiza. Outros canais podem ser avaliados de acordo com o seu público.',
+      },
+      {
+        question: 'Como evitar vender um produto que acabou o estoque?',
+        answer:
+          'Com o estoque unificado: cada venda, em qualquer canal, atualiza a quantidade disponível na loja e em todos os marketplaces automaticamente.',
+      },
+      {
+        question: 'Os pedidos dos marketplaces entram no meu ERP?',
+        answer:
+          'Sim. Os pedidos são importados automaticamente para o ERP, onde a equipe emite a nota fiscal e organiza o envio sem digitar nada.',
+      },
+      {
+        question: 'Preciso ter um ERP para integrar marketplaces?',
+        answer:
+          'Não é obrigatório, mas é o caminho mais seguro para quem vende em vários canais. Somos parceiro certificado Olist ERP Tiny e podemos implementar o ERP junto com as integrações.',
+      },
+      {
+        question: 'Posso ter preços diferentes em cada marketplace?',
+        answer:
+          'Em geral, sim. As regras de preço por canal são definidas no projeto, considerando as comissões e os custos de cada marketplace.',
+      },
+    ],
+  },
 };
 
 /** FAQ da página de Nuvemshop (fora de services.ts por ter página própria). */

@@ -6,7 +6,7 @@ import Breadcrumb from '../../../components/Breadcrumb.astro';
 import SectionHeading from '../../../components/SectionHeading.astro';
 import FaqList from '../../../components/FaqList.astro';
 import { nuvemshopFaqs, faqSchema } from '../../../data/service-details';
-import { NUVEMSHOP_PATH } from '../../../data/services';
+import { NUVEMSHOP_PATH, MIGRACAO_NUVEMSHOP_PATH } from '../../../data/services';
 import { SITE, TEL_URL, MAIL_URL, WA_URL } from '../../../data/site';
 import type { IconName } from '../../../data/icons';
 
@@ -92,6 +92,7 @@ const serviceSchema = {
           <article class="nuvemshop-service-card"><span class="icon-tile"><Icon name={ico} /></span><h3>{title}</h3><p>{body}</p></article>
         ))}
       </div>
+      <p class="nuvemshop-more"><a class="text-link text-link-underline" href={MIGRACAO_NUVEMSHOP_PATH}>Vai trocar de plataforma? Veja como funciona a migração para Nuvemshop <Icon name="arrow" /></a></p>
     </div>
   </section>
 

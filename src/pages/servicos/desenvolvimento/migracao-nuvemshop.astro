@@ -1,0 +1,7 @@
+---
+import ServicePage from '../../../components/ServicePage.astro';
+import { services, subServices } from '../../../data/services';
+
+const parent = services.find((s) => s.slug === 'desenvolvimento');
+---
+<ServicePage service={subServices.migracaoNuvemshop} parent={parent} />

@@ -1,5 +1,16 @@
 import type { IconName } from './icons';
 
+export interface RelatedLink {
+  href: string;
+  title: string;
+  text: string;
+  icon: IconName;
+}
+
+export const NUVEMSHOP_PATH = '/servicos/desenvolvimento/nuvemshop';
+export const MIGRACAO_NUVEMSHOP_PATH = '/servicos/desenvolvimento/migracao-nuvemshop';
+export const MARKETPLACES_PATH = '/servicos/integracao/marketplaces';
+
 export interface Service {
   slug: string;
   path: string;
@@ -15,7 +26,8 @@ export interface Service {
   includes: string[];
   process: [string, string][];
   partners?: string[];
-  related?: boolean;
+  /** Cards de serviços relacionados (páginas filhas ou irmãs). */
+  related?: RelatedLink[];
   seo: { title: string; description: string };
 }
 
@@ -64,7 +76,10 @@ export const services: Service[] = [
       ['Implementação', 'Publicação, testes finais e suporte contínuo.'],
     ],
     partners: ['Nuvemshop — parceiro certificado', 'Linx Commerce', 'Uappi'],
-    related: true,
+    related: [
+      { href: NUVEMSHOP_PATH, title: 'Nuvemshop', text: 'Implementação, personalização e suporte para sua loja virtual.', icon: 'store' },
+      { href: MIGRACAO_NUVEMSHOP_PATH, title: 'Migração para Nuvemshop', text: 'Troque de plataforma sem perder produtos, clientes nem posições no Google.', icon: 'workflow' },
+    ],
     seo: {
       title: 'Criação de Loja Virtual Profissional | AF Negócios Digitais',
       description:
@@ -231,6 +246,9 @@ export const services: Service[] = [
       ['Desenvolvimento', 'Criação de APIs e conectores sob medida.'],
       ['Implementação', 'Monitoramento, documentação e suporte.'],
     ],
+    related: [
+      { href: MARKETPLACES_PATH, title: 'Integração com marketplaces', text: 'Mercado Livre, Shopee, Amazon e Magalu conectados à sua loja e ao ERP.', icon: 'plug' },
+    ],
     seo: {
       title: 'Integração de E-commerce, ERP e Marketplaces | AF Negócios',
       description:
@@ -239,6 +257,64 @@ export const services: Service[] = [
   },
 ];
 
-export const NUVEMSHOP_PATH = '/servicos/desenvolvimento/nuvemshop';
-
 export const serviceByPath = (path: string) => services.find((s) => s.path === path);
+
+/** Páginas de serviço filhas: mesmo modelo de página, rota própria (ver src/pages/servicos/*). */
+export const subServices = {
+  migracaoNuvemshop: {
+    slug: 'migracao-nuvemshop',
+    path: MIGRACAO_NUVEMSHOP_PATH,
+    title: 'Migração para Nuvemshop',
+    h1Lead: 'Migração para',
+    h1Accent: 'Nuvemshop',
+    eyebrow: 'Troque de plataforma com segurança',
+    subtitle: 'Mude de plataforma sem perder vendas nem posições no Google',
+    description:
+      'Migração completa da sua loja virtual para a Nuvemshop, com produtos e clientes transferidos, redirecionamentos 301 e uma virada planejada.',
+    icon: 'workflow',
+    benefits: ['Migração de produtos e clientes', 'SEO preservado com redirecionamentos 301', 'Virada planejada para não parar as vendas'],
+    includes: ['Diagnóstico da loja atual', 'Configuração de pagamento, frete e layout', 'Testes antes da virada', 'Acompanhamento pós-migração'],
+    process: [
+      ['Mapeamento', 'Levantamento de produtos, clientes, URLs, integrações e personalizações da loja atual.'],
+      ['Desenvolvimento', 'Montagem da nova loja na Nuvemshop, importação dos dados e criação dos redirecionamentos.'],
+      ['Implementação', 'Testes, virada do domínio e acompanhamento de vendas e SEO após a troca.'],
+    ],
+    partners: ['Nuvemshop — parceiro Silver'],
+    related: [
+      { href: NUVEMSHOP_PATH, title: 'Nuvemshop', text: 'Implementação, personalização e suporte para sua loja virtual.', icon: 'store' },
+    ],
+    seo: {
+      title: 'Migração para Nuvemshop sem Perder SEO | AF Negócios',
+      description:
+        'Migre sua loja virtual para a Nuvemshop com parceiro Silver: produtos e clientes transferidos, redirecionamentos 301 e virada planejada.',
+    },
+  },
+  marketplaces: {
+    slug: 'integracao-marketplaces',
+    path: MARKETPLACES_PATH,
+    title: 'Integração com Marketplaces',
+    h1Lead: 'Integração com',
+    h1Accent: 'marketplaces',
+    eyebrow: 'Venda em mais canais sem retrabalho',
+    subtitle: 'Mercado Livre, Shopee, Amazon e Magalu conectados à sua operação',
+    description:
+      'Integração da sua loja virtual e do ERP com os principais marketplaces, com estoque unificado e pedidos centralizados.',
+    icon: 'plug',
+    benefits: ['Estoque unificado entre todos os canais', 'Pedidos centralizados no ERP', 'Anúncios e preços gerenciados em um só lugar'],
+    includes: ['Configuração das contas e integrações', 'Cadastro e publicação de anúncios', 'Monitoramento das sincronizações', 'Suporte técnico'],
+    process: [
+      ['Mapeamento', 'Escolha dos marketplaces, análise do catálogo e da operação atual.'],
+      ['Desenvolvimento', 'Configuração das integrações com a loja e o ERP e publicação dos anúncios.'],
+      ['Implementação', 'Testes de pedidos e estoque, monitoramento e ajustes contínuos.'],
+    ],
+    partners: ['Olist ERP Tiny — parceiro certificado'],
+    related: [
+      { href: '/servicos/erp', title: 'Implementação de ERPs', text: 'Centralize estoque, pedidos e notas fiscais em um ERP para e-commerce.', icon: 'database' },
+    ],
+    seo: {
+      title: 'Integração com Mercado Livre e Shopee | AF Negócios',
+      description:
+        'Integração com marketplaces: conecte sua loja e seu ERP ao Mercado Livre, Shopee, Amazon e Magalu, com estoque unificado e pedidos automáticos.',
+    },
+  },
+} satisfies Record<string, Service>;
