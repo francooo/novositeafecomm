@@ -4,6 +4,8 @@ import Icon from '../../../components/Icon.astro';
 import Cta from '../../../components/Cta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import SectionHeading from '../../../components/SectionHeading.astro';
+import FaqList from '../../../components/FaqList.astro';
+import { nuvemshopFaqs, faqSchema } from '../../../data/service-details';
 import { NUVEMSHOP_PATH } from '../../../data/services';
 import { SITE, TEL_URL, MAIL_URL, WA_URL } from '../../../data/site';
 import type { IconName } from '../../../data/icons';
@@ -36,7 +38,7 @@ const serviceSchema = {
   title="Agência Parceira Nuvemshop | AF Negócios Digitais"
   description="Parceiro Silver Nuvemshop: implementação, customização, migração de plataforma com preservação de SEO e suporte contínuo para sua loja virtual."
   breadcrumbs={[{ name: 'Desenvolvimento', href: '/servicos/desenvolvimento' }, { name: 'Nuvemshop', href: NUVEMSHOP_PATH }]}
-  schema={[serviceSchema]}
+  schema={[serviceSchema, faqSchema(nuvemshopFaqs)]}
 >
   <Breadcrumb items={[{ name: 'Início', href: '/' }, { name: 'Desenvolvimento', href: '/servicos/desenvolvimento' }, { name: 'Nuvemshop' }]} />
 
@@ -45,7 +47,7 @@ const serviceSchema = {
       <span class="eyebrow eyebrow-pill"><span class="status-dot"></span> Parceiro Silver Nuvemshop</span>
       <h1>Sua loja na<br /><em>Nuvemshop.</em></h1>
       <p class="service-subtitle">Faça seu e-commerce crescer com uma plataforma preparada para vender online.</p>
-      <p>A página de referência informa que a empresa é parceira Silver da Nuvemshop e oferece implementação especializada, customização e suporte para a loja virtual.</p>
+      <p>Somos agência parceira Silver da Nuvemshop: cuidamos da implementação, da personalização, da migração e do suporte da sua loja virtual.</p>
       <div class="hero-actions">
         <Cta text="Falar sobre minha loja" />
         <a class="button button-quiet" href={TEL_URL}>Ligar {SITE.phoneDisplay}</a>
@@ -91,6 +93,16 @@ const serviceSchema = {
         ))}
       </div>
     </div>
+  </section>
+
+  <section class="section-wrap faq-home-section">
+    <div class="faq-home-intro">
+      <SectionHeading eyebrow="Perguntas frequentes" description="Dúvidas comuns de quem procura uma agência Nuvemshop.">
+        Dúvidas sobre <em>lojas Nuvemshop</em>
+      </SectionHeading>
+      <a class="text-link text-link-underline" href="/faq">Todas as perguntas <Icon name="arrow" /></a>
+    </div>
+    <FaqList items={nuvemshopFaqs} />
   </section>
 
   <section class="section-wrap service-cta-section">

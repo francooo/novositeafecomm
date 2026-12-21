@@ -6,8 +6,10 @@ import Cta from '../../components/Cta.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
+import FaqList from '../../components/FaqList.astro';
 import { services, NUVEMSHOP_PATH, type Service } from '../../data/services';
 import { SITE, TEL_URL, MAIL_URL } from '../../data/site';
+import { serviceDetails, faqSchema } from '../../data/service-details';
 
 export const getStaticPaths = (() =>
   services.map((service) => ({ params: { slug: service.slug }, props: { service } }))) satisfies GetStaticPaths;
@@ -21,6 +23,7 @@ const crumbs = [
 ];
 const others = services.filter((s) => s.path !== item.path).slice(0, 4);
 const stepIcons = ['compass', 'workflow', 'check'] as const;
+const details = serviceDetails[item.slug];
 
 const serviceSchema = {
   '@context': 'https://schema.org',
@@ -38,7 +41,7 @@ const serviceSchema = {
   },
 };
 ---
-<BaseLayout title={item.seo.title} description={item.seo.description} breadcrumbs={[{ name: 'Soluções', href: '/#solucoes' }, { name: item.title, href: item.path }]} schema={[serviceSchema]}>
+<BaseLayout title={item.seo.title} description={item.seo.description} breadcrumbs={[{ name: 'Soluções', href: '/#solucoes' }, { name: item.title, href: item.path }]} schema={details ? [serviceSchema, faqSchema(details.faqs)] : [serviceSchema]}>
   <Breadcrumb items={[{ name: 'Início', href: '/' }, ...crumbs]} />
 
   {item.partners && (
@@ -77,6 +80,20 @@ const serviceSchema = {
       <div><span class="eyebrow">Com foco em</span><b>Evolução</b><small>Aprender, medir e ajustar</small></div>
     </div>
   </section>
+
+  {details && (
+    <section class="section-wrap service-overview">
+      <div class="service-overview-copy">
+        <SectionHeading eyebrow="Visão geral">{`${details.overviewTitle} `}<em>{details.overviewAccent}</em></SectionHeading>
+        {details.overview.map((p) => <p>{p}</p>)}
+      </div>
+      <div class="detail-card detail-card-cream">
+        <span class="eyebrow">Para quem é</span>
+        <h3>Este serviço é para você se…</h3>
+        <ul class="check-list">{details.forWho.map((text) => <li><Icon name="check" /><span>{text}</span></li>)}</ul>
+      </div>
+    </section>
+  )}
 
   <section class="section-wrap service-detail-section">
     <div class="service-detail-intro">
@@ -120,6 +137,18 @@ const serviceSchema = {
     <section class="section-wrap related-section">
       <SectionHeading eyebrow="Uma plataforma em destaque">Conheça o trabalho com <em>Nuvemshop.</em></SectionHeading>
       <ServiceCard href={NUVEMSHOP_PATH} title="Nuvemshop" text="Implementação, personalização e suporte para sua loja virtual." icon="store" />
+    </section>
+  )}
+
+  {details && (
+    <section class="section-wrap faq-home-section">
+      <div class="faq-home-intro">
+        <SectionHeading eyebrow="Perguntas frequentes" description="Dúvidas comuns de quem procura este serviço.">
+          Dúvidas sobre <em>{details.keyword}</em>
+        </SectionHeading>
+        <a class="text-link text-link-underline" href="/faq">Todas as perguntas <Icon name="arrow" /></a>
+      </div>
+      <FaqList items={details.faqs} />
     </section>
   )}
 

@@ -42,7 +42,7 @@ export const services: Service[] = [
     seo: {
       title: 'Consultoria em E-commerce | AF Negócios Digitais',
       description:
-        'Consultoria em e-commerce com diagnóstico completo, plano de ação personalizado e mentoria para corrigir gargalos e vender mais online.',
+        'Consultoria em e-commerce com diagnóstico completo, plano de ação priorizado e mentoria para corrigir gargalos e vender mais na sua loja virtual.',
     },
   },
   {
@@ -66,9 +66,9 @@ export const services: Service[] = [
     partners: ['Nuvemshop — parceiro certificado', 'Linx Commerce', 'Uappi'],
     related: true,
     seo: {
-      title: 'Desenvolvimento de Loja Virtual | AF Negócios Digitais',
+      title: 'Criação de Loja Virtual Profissional | AF Negócios Digitais',
       description:
-        'Criação de lojas virtuais sob medida em Nuvemshop, Linx Commerce e Uappi: design responsivo, pagamentos integrados e SEO otimizado.',
+        'Criação de loja virtual sob medida em Nuvemshop, Linx Commerce e Uappi: layout responsivo, pagamento, frete, SEO e integração com ERP. Peça um orçamento.',
     },
   },
   {
@@ -91,7 +91,7 @@ export const services: Service[] = [
     seo: {
       title: 'Inteligência Artificial para E-commerce | AF Negócios',
       description:
-        'Soluções de IA para e-commerce: chatbots inteligentes, recomendações personalizadas e análise preditiva integradas aos seus sistemas.',
+        'Inteligência artificial para e-commerce: chatbot no WhatsApp, recomendações personalizadas e análise preditiva integradas aos seus sistemas.',
     },
   },
   {
@@ -112,9 +112,9 @@ export const services: Service[] = [
       ['Implementação', 'Treinamento e acompanhamento dos resultados.'],
     ],
     seo: {
-      title: 'Business Intelligence para E-commerce | AF Negócios',
+      title: 'Dashboard e BI para E-commerce | AF Negócios Digitais',
       description:
-        'BI para e-commerce com dashboards interativos, relatórios automatizados e KPIs personalizados para decidir com base em dados.',
+        'Dashboard para e-commerce com KPIs de vendas, margem, estoque e marketing em um só lugar. BI com relatórios automáticos para decidir com dados.',
     },
   },
   {
@@ -136,9 +136,9 @@ export const services: Service[] = [
       ['Implementação', 'Monitoramento e suporte contínuo.'],
     ],
     seo: {
-      title: 'Automação de Processos | AF Negócios Digitais',
+      title: 'Automação de Processos para E-commerce | AF Negócios',
       description:
-        'Automação de processos para e-commerce: mapeamento de gargalos, workflows automatizados e integrações que reduzem custos operacionais.',
+        'Automação de processos para e-commerce: pedidos, estoque, notas e avisos ao cliente em workflows automáticos, com monitoramento e alertas.',
     },
   },
   {
@@ -160,9 +160,9 @@ export const services: Service[] = [
       ['Implementação', 'Publicação e otimização para SEO.'],
     ],
     seo: {
-      title: 'Criação de Sites Institucionais | AF Negócios Digitais',
+      title: 'Criação de Site Institucional | AF Negócios Digitais',
       description:
-        'Criação de sites institucionais modernos e responsivos, com design exclusivo, CMS integrado, alta performance e SEO avançado.',
+        'Criação de site institucional profissional: design exclusivo, responsivo, rápido, com CMS e SEO avançado para sua empresa ser encontrada no Google.',
     },
   },
   {
@@ -184,9 +184,9 @@ export const services: Service[] = [
       ['Implementação', 'Acompanhamento e ajustes para maximizar ROI.'],
     ],
     seo: {
-      title: 'Gestão de Tráfego Pago | AF Negócios Digitais',
+      title: 'Gestão de Tráfego Pago para E-commerce | AF Negócios',
       description:
-        'Gestão de tráfego pago para e-commerce em Google Ads e Meta Ads: planejamento, anúncios, remarketing e otimização do investimento.',
+        'Gestão de tráfego pago para e-commerce em Google Ads e Meta Ads: campanhas, remarketing e relatórios focados em vendas e retorno do investimento.',
     },
   },
   {
@@ -209,9 +209,9 @@ export const services: Service[] = [
     ],
     partners: ['Olist ERP Tiny — parceiro certificado'],
     seo: {
-      title: 'Implementação de ERP Olist Tiny | AF Negócios Digitais',
+      title: 'Implementação Olist Tiny ERP | AF Negócios Digitais',
       description:
-        'Implementação de ERP para e-commerce, parceiro certificado Olist ERP Tiny: parametrização, integração, treinamento e suporte.',
+        'Implementação Olist Tiny ERP por parceiro certificado: parametrização, integração com loja e marketplaces, migração, treinamento e suporte.',
     },
   },
   {
@@ -232,9 +232,9 @@ export const services: Service[] = [
       ['Implementação', 'Monitoramento, documentação e suporte.'],
     ],
     seo: {
-      title: 'Integração de Sistemas e APIs | AF Negócios Digitais',
+      title: 'Integração de E-commerce, ERP e Marketplaces | AF Negócios',
       description:
-        'Integração entre e-commerce, ERP, marketplaces e APIs com sincronização de dados, monitoramento 24/7 e documentação completa.',
+        'Integração de e-commerce com ERP e marketplaces (Mercado Livre, Shopee, Amazon): estoque e pedidos sincronizados, APIs sob medida e monitoramento 24/7.',
     },
   },
 ];

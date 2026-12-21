@@ -240,6 +240,9 @@ em { color: var(--terracotta); font-weight: 500; }
 .related-section .service-card { min-height: 190px; max-width: 390px; }
 .nuvemshop-hero { padding-top: 50px; }
 .nuvemshop-art .service-art-circle { background: #e7e8d8; }
+.service-overview { padding-top: 88px; padding-bottom: 20px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 55px; align-items: start; }
+.service-overview-copy .section-heading { margin-bottom: 8px; }
+.service-overview-copy > p { margin: 15px 0 0; color: var(--muted); font-size: 13px; line-height: 1.85; }
 .nuvemshop-about { padding-top: 88px; padding-bottom: 92px; display: grid; grid-template-columns: .9fr 1.1fr; gap: 55px; align-items: center; }
 .nuvemshop-about-copy > p { margin-top: 17px; color: var(--muted); font-size: 12px; line-height: 1.85; }
 .nuvemshop-benefits { display: grid; grid-template-columns: 1fr; gap: 12px; }
@@ -457,6 +460,7 @@ em { color: var(--terracotta); font-weight: 500; }
   .partner-ribbon > .eyebrow, .partner-ribbon > ul { width: calc(100% - 38px); }
   .partner-chip { font-size: 9px; }
   .related-section .service-card { max-width: none; }
+  .service-overview { padding-top: 67px; grid-template-columns: 1fr; gap: 26px; }
   .nuvemshop-about { padding-top: 67px; padding-bottom: 70px; grid-template-columns: 1fr; gap: 26px; }
   .nuvemshop-services-grid { grid-template-columns: repeat(2, 1fr); }
   .page-hero-image { width: min(92%, 480px); margin-inline: auto; }
