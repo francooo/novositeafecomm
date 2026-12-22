@@ -25,6 +25,7 @@ const aria = (href: string) => (current === href ? 'page' : undefined);
       <a class="nav-link" href="/sobre" aria-current={aria('/sobre')}>Quem somos</a>
       <a class="nav-link" href="/processo" aria-current={aria('/processo')}>Nosso processo</a>
       <a class="nav-link" href="/cases" aria-current={aria('/cases')}>Histórias</a>
+      <a class="nav-link" href="/blog" aria-current={current.startsWith('/blog') ? 'page' : undefined}>Blog</a>
       <a class="nav-link nav-faq" href="/faq" aria-current={aria('/faq')}>Dúvidas</a>
       <a class="button button-small button-primary" href="/contato">Agendar conversa</a>
     </nav>

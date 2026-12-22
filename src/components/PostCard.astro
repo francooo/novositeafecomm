@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+import { postPath, readingMinutes, formatDate, isoDate, serviceLink, type Post } from '../lib/blog';
+interface Props { post: Post; tag?: 'h2' | 'h3' }
+const { post, tag: Tag = 'h2' } = Astro.props;
+const service = serviceLink(post.data.service);
+---
+<article class="post-card">
+  <p class="post-meta"><span>{service.title}</span><span aria-hidden="true">·</span><time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time><span aria-hidden="true">·</span><span>{readingMinutes(post)} min de leitura</span></p>
+  <Tag class="post-card-title"><a href={postPath(post)}>{post.data.title}</a></Tag>
+  <p>{post.data.description}</p>
+  <span class="text-link" aria-hidden="true">Ler artigo <Icon name="arrow" /></span>
+</article>

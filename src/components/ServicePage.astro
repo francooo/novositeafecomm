@@ -6,6 +6,8 @@ import Breadcrumb from './Breadcrumb.astro';
 import SectionHeading from './SectionHeading.astro';
 import ServiceCard from './ServiceCard.astro';
 import FaqList from './FaqList.astro';
+import PostCard from './PostCard.astro';
+import { getPosts } from '../lib/blog';
 import { services, type Service } from '../data/services';
 import { SITE, TEL_URL, MAIL_URL } from '../data/site';
 import { serviceDetails, faqSchema } from '../data/service-details';
@@ -26,6 +28,7 @@ const trail = [
 const others = services.filter((s) => s.path !== item.path && s.path !== parent?.path).slice(0, 4);
 const stepIcons = ['compass', 'workflow', 'check'] as const;
 const details = serviceDetails[item.slug];
+const posts = (await getPosts()).filter((p) => p.data.service === item.path).slice(0, 2);
 
 const serviceSchema = {
   '@context': 'https://schema.org',
@@ -140,6 +143,15 @@ const serviceSchema = {
       <SectionHeading eyebrow="Serviços relacionados">Aprofunde em <em>soluções específicas.</em></SectionHeading>
       <div class="related-cards">
         {item.related.map((r) => <ServiceCard href={r.href} title={r.title} text={r.text} icon={r.icon} />)}
+      </div>
+    </section>
+  )}
+
+  {posts.length > 0 && (
+    <section class="section-wrap related-section">
+      <SectionHeading eyebrow="Do nosso blog">Leia antes de <em>decidir.</em></SectionHeading>
+      <div class="post-grid">
+        {posts.map((p) => <PostCard post={p} tag="h3" />)}
       </div>
     </section>
   )}

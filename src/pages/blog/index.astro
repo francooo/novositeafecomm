@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import PostCard from '../../components/PostCard.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { getPosts, postPath, isoDate } from '../../lib/blog';
+
+const posts = await getPosts();
+const site = Astro.site!;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    '@id': new URL('/blog#blog', site).href,
+    name: 'Blog da AF Negócios Digitais',
+    description: 'Guias práticos sobre loja virtual, Nuvemshop, ERP, integrações, tráfego pago e IA para e-commerce.',
+    url: new URL('/blog', site).href,
+    inLanguage: 'pt-BR',
+    publisher: { '@id': new URL('/#organization', site).href },
+    blogPost: posts.map((post) => ({
+      '@type': 'BlogPosting',
+      headline: post.data.title,
+      url: new URL(postPath(post), site).href,
+      datePublished: isoDate(post.data.date),
+    })),
+  },
+];
+---
+<BaseLayout
+  title="Blog de E-commerce: Guias e Dicas | AF Negócios Digitais"
+  description="Guias práticos sobre criação de loja virtual, Nuvemshop, ERP, integrações, tráfego pago e IA para quem vende online. Conteúdo da AF Negócios Digitais."
+  breadcrumbs={[{ name: 'Blog', href: '/blog' }]}
+  schema={schema}
+>
+  <section class="page-hero page-hero-simple legal-hero section-wrap">
+    <div class="page-hero-copy">
+      <span class="eyebrow eyebrow-pill"><span class="status-dot"></span> Blog</span>
+      <h1>Guias para quem <em>vende online.</em></h1>
+      <p class="hero-lead">Respostas diretas sobre loja virtual, plataformas, ERP, integrações, tráfego pago e IA, escritas por quem implementa isso no dia a dia.</p>
+    </div>
+    <div class="faq-hero-mark legal-hero-mark" aria-hidden="true"><Icon name="leaf" /><span>Conteúdo<br />prático</span></div>
+  </section>
+
+  <section class="section-wrap blog-list-section" aria-label="Artigos">
+    <div class="post-grid">
+      {posts.map((post) => <PostCard post={post} />)}
+    </div>
+  </section>
+
+  <FinalCta />
+</BaseLayout>

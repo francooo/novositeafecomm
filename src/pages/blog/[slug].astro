@@ -1,0 +1,116 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Icon from '../../components/Icon.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import PostCard from '../../components/PostCard.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { getPosts, postPath, readingMinutes, formatDate, isoDate, serviceLink, type Post } from '../../lib/blog';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, posts } }));
+}) satisfies GetStaticPaths;
+
+interface Props { post: Post; posts: Post[] }
+const { post, posts } = Astro.props;
+const { data } = post;
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2);
+const service = serviceLink(data.service);
+const more = posts.filter((p) => p.id !== post.id).slice(0, 2);
+
+const site = Astro.site!;
+const url = new URL(postPath(post), site).href;
+const orgId = new URL('/#organization', site).href;
+const published = isoDate(data.date);
+const modified = isoDate(data.updated ?? data.date);
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    headline: data.title,
+    description: data.description,
+    keywords: data.keyword,
+    url,
+    mainEntityOfPage: url,
+    datePublished: published,
+    dateModified: modified,
+    inLanguage: 'pt-BR',
+    wordCount: (post.body ?? '').split(/\s+/).filter(Boolean).length,
+    author: { '@id': orgId },
+    publisher: { '@id': orgId },
+    isPartOf: { '@id': new URL('/blog#blog', site).href },
+    about: { '@type': 'Service', name: service.title, url: new URL(service.href, site).href },
+  },
+];
+---
+<BaseLayout
+  title={data.seoTitle ?? `${data.title} | AF Negócios Digitais`}
+  description={data.description}
+  ogType="article"
+  breadcrumbs={[{ name: 'Blog', href: '/blog' }, { name: data.title, href: postPath(post) }]}
+  schema={schema}
+>
+  <Breadcrumb items={[{ name: 'Início', href: '/' }, { name: 'Blog', href: '/blog' }, { name: data.title }]} />
+
+  <header class="section-wrap post-hero">
+    <span class="eyebrow eyebrow-pill"><span class="status-dot"></span> {service.title}</span>
+    <h1>{data.title}</h1>
+    <p class="hero-lead">{data.description}</p>
+    <p class="post-meta">
+      <span>Por AF Negócios Digitais</span><span aria-hidden="true">·</span>
+      <time datetime={published}>{formatDate(data.date)}</time><span aria-hidden="true">·</span>
+      <span>{readingMinutes(post)} min de leitura</span>
+      {data.updated && <><span aria-hidden="true">·</span><span>Atualizado em <time datetime={modified}>{formatDate(data.updated)}</time></span></>}
+    </p>
+  </header>
+
+  <div class="section-wrap legal-layout post-layout">
+    {toc.length > 1 && (
+      <aside class="legal-toc" aria-label="Neste artigo">
+        <span class="eyebrow">Neste artigo</span>
+        <ol role="list">
+          {toc.map((h, i) => (
+            <li><a href={`#${h.slug}`}><span class="legal-toc-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{h.text}</a></li>
+          ))}
+        </ol>
+      </aside>
+    )}
+
+    <article class="legal-content post-content">
+      <Content />
+
+      <aside class="post-service" aria-label="Serviço relacionado">
+        <span class="eyebrow">Quer ajuda com isso?</span>
+        <div class="related-cards">
+          <ServiceCard href={service.href} title={service.title} text={service.text} icon={service.icon} />
+        </div>
+      </aside>
+
+      <div class="faq-contact-box legal-contact-box">
+        <div>
+          <span class="eyebrow">Ficou alguma dúvida?</span>
+          <p class="faq-contact-title">Converse com a nossa equipe.</p>
+          <p>Contamos como esse tema se aplica à sua operação, sem compromisso.</p>
+        </div>
+        <a class="button button-primary" href="/contato">Agendar conversa <Icon name="arrow" /></a>
+      </div>
+    </article>
+  </div>
+
+  {more.length > 0 && (
+    <section class="section-wrap blog-more-section" aria-labelledby="mais-artigos">
+      <h2 class="blog-more-title" id="mais-artigos">Continue <em>lendo</em></h2>
+      <div class="post-grid">
+        {more.map((p) => <PostCard post={p} tag="h3" />)}
+      </div>
+    </section>
+  )}
+
+  <FinalCta />
+</BaseLayout>
