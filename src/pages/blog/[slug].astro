@@ -7,6 +7,7 @@ import Icon from '../../components/Icon.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import PostCard from '../../components/PostCard.astro';
 import FinalCta from '../../components/FinalCta.astro';
+import AdSlot from '../../components/AdSlot.astro';
 import { getPosts, postPath, readingMinutes, formatDate, isoDate, serviceLink, type Post } from '../../lib/blog';
 
 export const getStaticPaths = (async () => {
@@ -83,7 +84,9 @@ const schema = [
     )}
 
     <article class="legal-content post-content">
+      <AdSlot slot="articleTop" />
       <Content />
+      <AdSlot slot="articleEnd" />
 
       <aside class="post-service" aria-label="Serviço relacionado">
         <span class="eyebrow">Quer ajuda com isso?</span>

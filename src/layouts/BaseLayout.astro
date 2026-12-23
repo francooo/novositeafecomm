@@ -19,7 +19,7 @@ import Footer from '../components/Footer.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import heroImage from '../assets/hero-home.png';
-import { SITE, WA_URL } from '../data/site';
+import { SITE, WA_URL, ADSENSE } from '../data/site';
 import type { Crumb } from '../components/Breadcrumb.astro';
 
 interface Props {
@@ -153,6 +153,16 @@ const jsonLd = [...baseSchema, ...schema];
     <meta name="twitter:image" content={ogUrl} />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Google AdSense: sem o aceite no aviso de cookies, só anúncios não personalizados. -->
+    <script is:inline>
+      (function () {
+        var consent = null;
+        try { consent = localStorage.getItem('af-cookie-consent'); } catch (e) {}
+        if (consent !== 'granted') (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;
+      })();
+    </script>
+    <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE.client}`} crossorigin="anonymous"></script>
 
   </head>
   <body>

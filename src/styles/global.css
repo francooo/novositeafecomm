@@ -653,3 +653,8 @@ ol.service-steps { margin-bottom: 0; }
   .cookie-consent { left: 13px; right: 13px; bottom: 66px; width: auto; }
   .cookie-consent-actions .button { flex: 1; }
 }
+
+/* Blocos de anúncio (só nos artigos do blog) */
+.ad-slot { margin: 32px 0; padding: 12px 0; border-block: 1px solid var(--line); }
+.ad-slot-label { display: block; margin-bottom: 8px; color: #8a948c; font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.ad-slot:first-child { margin-top: 0; }
