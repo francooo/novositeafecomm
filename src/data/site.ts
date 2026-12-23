@@ -26,7 +26,7 @@ export const LEGAL = {
   /** Nome do encarregado pelo tratamento de dados (DPO), se houver. */
   dpoName: '',
   /** Data da última revisão dos textos jurídicos (AAAA-MM-DD). */
-  updatedAt: '2026-11-16',
+  updatedAt: '2026-12-22',
 } as const;
 
 export const WA_URL = `https://wa.me/${SITE.phoneLink.replace('+', '')}`;
