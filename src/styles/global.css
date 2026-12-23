@@ -642,3 +642,14 @@ ol.service-steps { margin-bottom: 0; }
   .post-hero { padding-top: 30px; padding-bottom: 30px; }
   .post-content table { display: block; overflow-x: auto; }
 }
+
+/* Aviso de cookies (Meta Pixel só carrega após o aceite) */
+.cookie-consent { position: fixed; z-index: 40; left: 21px; bottom: 20px; width: min(520px, calc(100% - 42px)); padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--cream); box-shadow: 0 16px 40px rgba(15, 43, 29, .16); }
+.cookie-consent[hidden] { display: none; }
+.cookie-consent p { margin: 0; color: #4e5c53; font-size: 12.5px; line-height: 1.65; }
+.cookie-consent-actions { display: flex; justify-content: flex-end; gap: 10px; }
+.footer-link-button { padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; }
+@media (max-width: 780px) {
+  .cookie-consent { left: 13px; right: 13px; bottom: 66px; width: auto; }
+  .cookie-consent-actions .button { flex: 1; }
+}

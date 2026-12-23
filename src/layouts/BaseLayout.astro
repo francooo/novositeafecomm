@@ -17,6 +17,7 @@ import type { ImageMetadata } from 'astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 import heroImage from '../assets/hero-home.png';
 import { SITE, WA_URL } from '../data/site';
 import type { Crumb } from '../components/Breadcrumb.astro';
@@ -153,23 +154,8 @@ const jsonLd = [...baseSchema, ...schema];
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-    <!-- Meta Pixel Code -->
-    <script is:inline>
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '2188543985386558');
-      fbq('track', 'PageView');
-    </script>
-    <!-- End Meta Pixel Code -->
   </head>
   <body>
-    <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2188543985386558&ev=PageView&noscript=1" /></noscript>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <Header />
     <main id="conteudo" tabindex="-1">
@@ -177,6 +163,7 @@ const jsonLd = [...baseSchema, ...schema];
     </main>
     <Footer />
     <WhatsAppFloat />
+    <CookieConsent />
 
     <script>
       const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');

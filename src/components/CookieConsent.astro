@@ -1,0 +1,77 @@
+---
+/**
+ * Aviso de cookies. O Meta Pixel só é carregado depois que o visitante aceita.
+ * A escolha fica salva no localStorage ('af-cookie-consent' = 'granted' | 'denied').
+ * Qualquer elemento com [data-cookie-preferences] reabre o aviso.
+ */
+const PIXEL_ID = '2188543985386558';
+---
+<div class="cookie-consent" role="region" aria-label="Aviso de cookies" data-cookie-consent hidden>
+  <p>
+    Usamos cookies do Meta Pixel para medir visitas e mostrar anúncios da AF a quem já conhece nosso trabalho.
+    Saiba mais na <a class="inline-link" href="/privacidade#cookies">Política de Privacidade</a>.
+  </p>
+  <div class="cookie-consent-actions">
+    <button class="button button-small button-quiet" type="button" data-cookie-choice="denied">Recusar</button>
+    <button class="button button-small button-primary" type="button" data-cookie-choice="granted">Aceitar</button>
+  </div>
+</div>
+
+<script is:inline define:vars={{ PIXEL_ID }}>
+  (function () {
+    var KEY = 'af-cookie-consent';
+    var banner = document.querySelector('[data-cookie-consent]');
+
+    function read() {
+      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+    }
+    function save(value) {
+      try { localStorage.setItem(KEY, value); } catch (e) {}
+    }
+
+    function loadPixel() {
+      if (window.fbq) return;
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', PIXEL_ID);
+      fbq('track', 'PageView');
+    }
+
+    function show() { if (banner) banner.hidden = false; }
+    function hide() { if (banner) banner.hidden = true; }
+
+    var choice = read();
+    if (choice === 'granted') loadPixel();
+    else if (choice !== 'denied') show();
+
+    document.addEventListener('click', function (event) {
+      var target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+
+      var button = target.closest('[data-cookie-choice]');
+      if (button) {
+        var value = button.getAttribute('data-cookie-choice');
+        var revoked = read() === 'granted' && value === 'denied';
+        save(value);
+        hide();
+        if (value === 'granted') loadPixel();
+        // O pixel já carregado não pode ser descarregado: recarrega a página sem ele.
+        if (revoked) window.location.reload();
+        return;
+      }
+
+      if (target.closest('[data-cookie-preferences]')) {
+        event.preventDefault();
+        show();
+        var first = banner && banner.querySelector('button');
+        if (first) first.focus();
+      }
+    });
+  })();
+</script>
